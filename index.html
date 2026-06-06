@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Game Playtest</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0a0a1a 0%, #0d0d2b 40%, #1a0a2e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite alternate;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(90deg, #7b68ee, #00bfff, #7b68ee);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: shimmer 3s linear infinite;
+            margin-bottom: 8px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 2px;
+        }
+
+        .plan-section {
+            margin-bottom: 48px;
+        }
+
+        .plan-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 14px 24px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            color: #aaa;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .plan-toggle:hover {
+            background: rgba(255,255,255,0.08);
+            color: #ccc;
+        }
+
+        .plan-toggle .arrow {
+            display: inline-block;
+            transition: transform 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .plan-toggle.active .arrow {
+            transform: rotate(90deg);
+        }
+
+        .plan-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .plan-content.expanded {
+            max-height: 3000px;
+        }
+
+        .plan-block {
+            margin-top: 16px;
+            position: relative;
+        }
+
+        .plan-block pre {
+            margin: 0;
+            padding: 24px;
+            padding-top: 48px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+            font-size: 0.82rem;
+            line-height: 1.6;
+            color: #ccc;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            padding: 6px 14px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 6px;
+            color: #999;
+            font-size: 0.78rem;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.14);
+            color: #ccc;
+        }
+
+        .copy-btn.copied {
+            color: #4ade80;
+            border-color: rgba(74,222,128,0.3);
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #555;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card:hover {
+            background: rgba(255,255,255,0.06);
+            border-color: rgba(123,104,238,0.3);
+            transform: translateY(-2px);
+        }
+
+        .game-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 4px;
+        }
+
+        .game-model {
+            font-size: 0.8rem;
+            color: #7b68ee;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .game-desc {
+            font-size: 0.88rem;
+            color: #888;
+            line-height: 1.5;
+            flex: 1;
+            margin-bottom: 20px;
+        }
+
+        .play-btn {
+            display: inline-block;
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #7b68ee, #5b48ce);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.2s;
+            text-align: center;
+            align-self: flex-start;
+        }
+
+        .play-btn:hover {
+            background: linear-gradient(135deg, #8b78fe, #6b58de);
+            box-shadow: 0 4px 20px rgba(123,104,238,0.3);
+        }
+
+        .play-btn.void {
+            background: linear-gradient(135deg, #00bfff, #0088cc);
+        }
+
+        .play-btn.void:hover {
+            background: linear-gradient(135deg, #20cfff, #1098dc);
+            box-shadow: 0 4px 20px rgba(0,191,255,0.3);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 64px;
+            padding: 20px;
+            color: #444;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 640px) {
+            h1 {
+                font-size: 1.6rem;
+            }
+            .game-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="container">
+        <header>
+            <h1>LLM Game Playtest</h1>
+            <p class="subtitle">Same prompt. Different models. Six games.</p>
+        </header>
+
+        <section class="plan-section">
+            <button class="plan-toggle" id="planToggle">
+                <span class="arrow">&#9654;</span>
+                Original Game Plan
+            </button>
+            <div class="plan-content" id="planContent">
+                <div class="plan-block">
+                    <button class="copy-btn" id="copyBtn">copy</button>
+                    <pre id="planText">Game Plan: Space Clicker
+Concept: Click to mine a resource (energy/credits), buy upgrades to increase yield and add passive income.
+
+Resources
+- Energy — single currency, everything costs and yields energy
+
+Click Target
+- One central button (e.g., a planet/asteroid to mine)
+- Each click gives Energy based on click power
+
+Upgrades (8 total, grouped in two tiers)
+
+Click Power (increase per-click yield):
+1. Drill Upgrade — +1 energy/click
+2. Plasma Cutter — +5 energy/click
+3. Quantum Extractor — +25 energy/click
+
+Auto-Generators (passive income per second):
+4. Solar Panel — 1 EPS
+5. Mining Drone — 5 EPS
+6. Orbital Station — 25 EPS
+7. Dyson Swarm — 100 EPS
+
+Milestone:
+8. Fleet Expansion — unlocks a visual change or flavor milestone
+
+File Structure
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   ├── game.js        # Core game state, click handler, upgrade logic
+│   ├── ui.js          # DOM updates, rendering counters/buttons
+│   └── storage.js     # localStorage save/load
+└── README.md
+
+Key Mechanics
+- Click: Adds Energy based on current click power
+- Upgrades: Cost Energy, cost scales up each purchase (×1.5 multiplier)
+- Auto-generators: Tick every second, add passive Energy
+- Persistence: Auto-save to localStorage every 10 seconds + on page close
+- Number formatting: Abbreviate large numbers (1.2K, 3.4M, etc.)
+
+Visual Design
+- Dark space theme with CSS gradients
+- Glowing button for the click target
+- Upgrade cards that show cost, effect, and purchase count
+- Energy counter prominently displayed
+- CSS-only effects (no image assets needed — keeps it lightweight for GitHub Pages)</pre>
+                </div>
+            </div>
+        </section>
+
+        <p class="section-label">Play a game</p>
+
+        <div class="game-grid">
+            <div class="game-card">
+                <div class="game-title">Space Clicker</div>
+                <div class="game-model">DeepSeek v4 Flash Free</div>
+                <div class="game-desc">A space-themed idle clicker with energy mining, upgrades, and auto-generators.</div>
+                <a href="deepseek-v4-flash-free/index.html" class="play-btn">Play</a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-title">Space Clicker</div>
+                <div class="game-model">Gemma 4 12B Q4</div>
+                <div class="game-desc">Mine energy from space objects and purchase upgrades for automatic income.</div>
+                <a href="gemma-4-12b-Q4_K_M/index.html" class="play-btn">Play</a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-title">Space Clicker</div>
+                <div class="game-model">Gemma 4 12B QAT</div>
+                <div class="game-desc">A simple space-themed idle clicker with persistent progress and scaling costs.</div>
+                <a href="gemma-4-12b-qat-Q4_0/index.html" class="play-btn">Play</a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-title">Space Clicker</div>
+                <div class="game-model">Gemma 4 26B QAT</div>
+                <div class="game-desc">Click the planet to mine energy, buy upgrades, and aim for the Dyson Swarm.</div>
+                <a href="gemma-4-26b-a4b-qat-4bit/index.html" class="play-btn">Play</a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-title">Space Clicker</div>
+                <div class="game-model">Mimo v2.5 Free</div>
+                <div class="game-desc">An incremental clicker with drill upgrades, auto-generators, and fleet expansion.</div>
+                <a href="mimo-v2.5-free/index.html" class="play-btn">Play</a>
+            </div>
+
+            <div class="game-card">
+                <div class="game-title">Void Miner</div>
+                <div class="game-model">Qwen 3.6 27B Q4</div>
+                <div class="game-desc">Mine the void for energy with upgrades, auto-generators, and save functionality.</div>
+                <a href="qwen-3.6-27b-Q4_K_M/index.html" class="play-btn void">Play</a>
+            </div>
+        </div>
+
+        <footer>
+            All games built from the same prompt by different LLMs
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('planToggle').addEventListener('click', function() {
+            this.classList.toggle('active');
+            document.getElementById('planContent').classList.toggle('expanded');
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function() {
+            var text = document.getElementById('planText').textContent;
+            navigator.clipboard.writeText(text).then(function() {
+                this.textContent = 'copied!';
+                this.classList.add('copied');
+                var btn = this;
+                setTimeout(function() {
+                    btn.textContent = 'copy';
+                    btn.classList.remove('copied');
+                }, 1500);
+            }.bind(this));
+        });
+
+        (function() {
+            var container = document.getElementById('stars');
+            var count = 120;
+            for (var i = 0; i < count; i++) {
+                var star = document.createElement('div');
+                star.className = 'star';
+                var size = Math.random() * 2 + 1;
+                star.style.width = size + 'px';
+                star.style.height = size + 'px';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(star);
+            }
+        })();
+    </script>
+</body>
+</html>

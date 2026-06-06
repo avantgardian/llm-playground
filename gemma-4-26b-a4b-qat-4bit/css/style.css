@@ -1,0 +1,195 @@
+:root {
+    --bg-color: #050510;
+    --panel-color: #101025;
+    --accent-color: #4f4fff;
+    --text-color: #ffffff;
+    --secondary-text-color: #b0b0d0;
+    --highlight-color: #00ffff;
+    --danger-color: #ff4f4f;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at center, #1b1b3a 0%, #050510 100%);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#game-container {
+    width: 90%;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+header {
+    text-align: center;
+}
+
+h1 {
+    margin: 0 0 10px 0;
+    font-size: 2.5rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--highlight-color);
+    text-shadow: 0 0 10px var(--highlight-color);
+}
+
+#stats {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.stat span {
+    font-weight: bold;
+    color: var(--highlight-color);
+}
+
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+#click-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#click-target {
+    width: 200px;
+    height: 200px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+}
+
+.planet {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 30%, #4f4fff, #000044);
+    border-radius: 50%;
+    box-shadow: 0 0 50px rgba(79, 79, 255, 0.5);
+    position: relative;
+    transition: transform 0.05s ease;
+}
+
+#click-target:active .planet {
+    transform: scale(0.95);
+}
+
+#upgrade-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section {
+    background: var(--panel-color);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 5px;
+}
+
+.upgrade-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upgrade-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.upgrade-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.upgrade-card.can-afford {
+    border-color: var(--highlight-color);
+}
+
+.upgrade-card.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.upgrade-card h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.upgrade-card p {
+    margin: 5px 0 0 0;
+    font-size: 0.85rem;
+    color: var(--secondary-text-color);
+}
+
+.upgrade-card .cost {
+    font-weight: bold;
+    color: var(--highlight-color);
+}
+
+.upgrade-card .count {
+    float: right;
+    font-size: 0.8rem;
+    background: var(--accent-color);
+    padding: 2px 6px;
+    border-radius: 10px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    margin-top: 20px;
+}
+
+#reset-btn {
+    background: transparent;
+    color: var(--danger-color);
+    border: 1px solid var(--danger-color);
+    padding: 5px 15px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#reset-btn:hover {
+    background: var(--danger-color);
+    color: white;
+}
+
+@media (max-width: 600px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}

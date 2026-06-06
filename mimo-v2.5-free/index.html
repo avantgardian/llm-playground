@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Clicker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <div class="game-container">
+        <a href="../index.html" style="color:#7b68ee;text-decoration:none;font-size:0.9rem;">← Back</a>
+        <h1 class="title">SPACE CLICKER</h1>
+
+        <div class="energy-display">
+            <div class="energy-label">ENERGY</div>
+            <div class="energy-amount" id="energy">0</div>
+            <div class="energy-rate" id="eps">0 EPS</div>
+        </div>
+
+        <div class="click-area">
+            <button class="mine-button" id="mineButton" aria-label="Mine Energy">
+                <div class="planet">
+                    <div class="planet-core"></div>
+                    <div class="planet-ring"></div>
+                </div>
+            </button>
+            <div class="click-power" id="clickPower">+1 per click</div>
+        </div>
+
+        <div class="upgrades-section">
+            <div class="upgrade-group">
+                <h2 class="group-title">Click Power</h2>
+                <div class="upgrades-grid" id="clickUpgrades"></div>
+            </div>
+            <div class="upgrade-group">
+                <h2 class="group-title">Auto-Generators</h2>
+                <div class="upgrades-grid" id="autoUpgrades"></div>
+            </div>
+        </div>
+
+        <div class="milestone-section" id="milestoneSection" style="display: none;">
+            <div class="milestone-banner">
+                <span class="milestone-icon">🚀</span>
+                <span>FLEET EXPANSION UNLOCKED</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <span>Total Clicks: <span id="totalClicks">0</span></span>
+            <span>Total Earned: <span id="totalEarned">0</span></span>
+            <button class="reset-btn" id="resetBtn" title="Reset Game">↺ Reset</button>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

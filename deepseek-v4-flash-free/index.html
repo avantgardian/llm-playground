@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Clicker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../index.html" style="color:#7b68ee;text-decoration:none;font-size:0.9rem;">← Back</a>
+            <h1>Space Clicker</h1>
+            <div id="stats-bar">
+                <div id="energy-display">
+                    <span id="energy-amount">0</span>
+                    <span id="energy-label">Energy</span>
+                </div>
+                <div id="eps-display">
+                    <span id="eps-amount">0</span>
+                    <span id="eps-label">EPS</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div id="click-area">
+                <button id="click-button">
+                    <div id="planet" class="planet-small">
+                        <div class="planet-inner"></div>
+                        <div class="planet-ring"></div>
+                    </div>
+                </button>
+                <p id="click-hint">Click to mine energy!</p>
+            </div>
+
+            <section id="upgrades-section">
+                <h2>Upgrades</h2>
+                <div id="upgrades-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+</body>
+</html>

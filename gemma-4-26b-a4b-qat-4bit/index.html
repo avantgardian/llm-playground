@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Clicker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../index.html" style="color:#7b68ee;text-decoration:none;font-size:0.9rem;">← Back</a>
+            <h1>Space Clicker</h1>
+            <div id="stats">
+                <div class="stat">Energy: <span id="energy-count">0</span></div>
+                <div class="stat">EPS: <span id="eps-count">0</span></div>
+            </div>
+        </header>
+
+        <main>
+            <div id="click-area">
+                <button id="click-target">
+                    <div class="planet"></div>
+                </button>
+            </div>
+
+            <div id="upgrade-menu">
+                <section>
+                    <h2>Click Upgrades</h2>
+                    <div id="click-upgrades" class="upgrade-list"></div>
+                </section>
+                <section>
+                    <h2>Auto-Generators</h2>
+                    <div id="auto-upgrades" class="upgrade-list"></div>
+                </section>
+                <section id="milestone-section" class="hidden">
+                    <h2>Milestone</h2>
+                    <div id="milestones" class="upgrade-list"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <button id="reset-btn">Reset Game</button>
+        </footer>
+    </div>
+
+    <script type="module" src="js/game.js"></script>
+</body>
+</html>

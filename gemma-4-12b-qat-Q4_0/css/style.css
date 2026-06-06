@@ -1,0 +1,108 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #0a0a2a, #1a1a4a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+#game-container {
+    width: 90%;
+    max-width: 800px;
+    text-align: center;
+}
+
+header {
+    margin-bottom: 2rem;
+}
+
+#stats {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+}
+
+#click-section {
+    margin: 3rem 0;
+}
+
+#click-target {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+}
+
+.planet {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 30% 30%, #555, #222);
+    border-radius: 50%;
+    box-shadow: 0 0 30px #00d4ff, 0 0 60px #00d4ff;
+    transition: transform 0.1s active;
+}
+
+#click-target:active .planet {
+    transform: scale(0.95);
+}
+
+#upgrades-section {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.upgrade-card {
+    background: rgba(255, 255, 255, 0.05);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: border 0.2s;
+}
+
+.upgrade-card:hover {
+    border: 1px solid #00d4ff;
+}
+
+.upgrade-info {
+    text-align: left;
+}
+
+.upgrade-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.upgrade-cost {
+    color: #00d4ff;
+    font-size: 0.9rem;
+}
+
+.upgrade-count {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+#milestone-message {
+    margin-top: 20px;
+    color: #ffd700;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .upgrade-card {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

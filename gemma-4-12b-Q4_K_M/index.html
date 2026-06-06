@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Clicker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        <header>
+            <a href="../index.html" style="color:#7b68ee;text-decoration:none;font-size:0.9rem;">← Back</a>
+            <h1>Space Clicker</h1>
+            <div id="energy-display">Energy: 0</div>
+        </header>
+
+        <main id="main-area">
+            <div id="click-target"></div>
+            <div id="stats-overlay">
+                <p id="per-second">Generation: 0/s</p>
+                <p id="per-click">Power: 1/click</p>
+            </div>
+        </main>
+
+        <section id="upgrade-menu">
+            <h2>Upgrades</h2>
+            <div id="upgrades-container">
+                <!-- Upgrades will be populated by ui.js -->
+            </div>
+        </section>
+    </div>
+    <script src="js/main.js"></script>
+</body>
+</html>
