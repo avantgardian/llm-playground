@@ -1,5 +1,4 @@
-import { gameState, handleClick, buyUpgrade, getPassiveIncome, formatNumber } from './game.js';
-import { saveGame } from './storage.js';
+import { gameState, handleClick, buyUpgrade, getPassiveIncome, formatNumber, saveGame } from './game.js';
 
 const energyDisplay = document.getElementById('energy-count');
 const incomeDisplay = document.getElementById('income-count');
